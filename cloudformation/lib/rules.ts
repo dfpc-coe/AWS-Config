@@ -37,6 +37,41 @@ const resources: Template = {
                 }]
             }
         },
+        LoadBalancerTls: {
+            Type: "AWS::Config::ConfigRule",
+            Properties: {
+                ConfigRuleName: 'ELB-TLS-1-2-Minimum',
+                Description: "Ensure's Load Balancer HTTPS/TLS Listeners use a TLS 1.2 or higher Security Policy",
+                InputParameters: {
+                    sslPolicies: [
+                        'ELBSecurityPolicy-TLS13-1-3-2021-06',
+                        'ELBSecurityPolicy-TLS13-1-2-2021-06',
+                        'ELBSecurityPolicy-TLS13-1-2-Res-2021-06',
+                        'ELBSecurityPolicy-TLS13-1-2-Ext1-2021-06',
+                        'ELBSecurityPolicy-TLS13-1-2-Ext2-2021-06',
+                        'ELBSecurityPolicy-TLS13-1-3-FIPS-2023-04',
+                        'ELBSecurityPolicy-TLS13-1-2-FIPS-2023-04',
+                        'ELBSecurityPolicy-TLS13-1-2-Res-FIPS-2023-04',
+                        'ELBSecurityPolicy-TLS13-1-2-Ext0-FIPS-2023-04',
+                        'ELBSecurityPolicy-TLS13-1-2-Ext1-FIPS-2023-04',
+                        'ELBSecurityPolicy-TLS13-1-2-Ext2-FIPS-2023-04',
+                        'ELBSecurityPolicy-TLS-1-2-2017-01',
+                        'ELBSecurityPolicy-TLS-1-2-Ext-2018-06',
+                        'ELBSecurityPolicy-FS-1-2-2019-08',
+                        'ELBSecurityPolicy-FS-1-2-Res-2019-08',
+                        'ELBSecurityPolicy-FS-1-2-Res-2020-10'
+                    ].join(',')
+                },
+                EvaluationModes: [{ Mode: 'DETECTIVE' }],
+                Scope: {
+                    ComplianceResourceTypes: [ 'AWS::ElasticLoadBalancingV2::Listener' ],
+                },
+                Source: {
+                    SourceIdentifier: 'ELBV2_PREDEFINED_SECURITY_POLICY_SSL_CHECK',
+                    Owner: 'AWS'
+                }
+            }
+        },
         OpenSsh: {
             Type: "AWS::Config::ConfigRule",
             Properties: {

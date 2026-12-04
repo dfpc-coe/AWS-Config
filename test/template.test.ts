@@ -46,3 +46,16 @@ test('remediation role can only tag volumes and network interfaces', () => {
         [':volume/*', ':network-interface/*']
     );
 });
+
+test('load balancer TLS rule only allows TLS 1.2 or higher policies', () => {
+    const { InputParameters } = properties('LoadBalancerTls') as {
+        InputParameters: { sslPolicies: string };
+    };
+    assert.ok(JSON.stringify(InputParameters).length <= 1024);
+
+    const policies = InputParameters.sslPolicies.split(',');
+    assert.ok(policies.includes('ELBSecurityPolicy-TLS13-1-2-2021-06'));
+    for (const policy of policies) {
+        assert.match(policy, /^ELBSecurityPolicy-(TLS13-1-[23]|TLS-1-2|FS-1-2)-/);
+    }
+});

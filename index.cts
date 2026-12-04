@@ -12,6 +12,7 @@ const ENABLED_URGENT_RULES = new Set([
     'Restricted-SSH',
     'Cloudformation-Drift',
     'ECS-Service-Execute-Disabled',
+    'ELB-TLS-1-2-Minimum',
     'Certificate-Expiration'
 ]);
 

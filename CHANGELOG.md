@@ -10,6 +10,12 @@
 
 ## Version History
 
+### Pending Release
+
+### v1.19.0 - 2026-12-04
+
+- :tada: Add `ELB-TLS-1-2-Minimum` rule ensuring Load Balancer HTTPS/TLS Listeners use a TLS 1.2 or higher Security Policy
+
 ### v1.18.0 - 2026-11-24
 
 - :rocket: Migrate Lambda functions & CloudFormation templates to TypeScript 7, compiled to `dist/` via `npm run build`
